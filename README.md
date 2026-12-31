@@ -4,11 +4,15 @@ Would you let a signed-in user read a document just because the request came fro
 
 Practice defensive security decisions in 24 lessons with worked scenarios, self-checks and primary references. Everything runs in your browser. No account or API key required.
 
-[Quick start](#quick-start) &nbsp; · &nbsp; [First steps](#first-steps) &nbsp; · &nbsp; [Development](#development) &nbsp; · &nbsp; [Report an issue](https://github.com/etensor/gambit-security-lab/issues)
+**[Download offline app](https://github.com/etensor/gambit-security-lab/releases/latest/download/gambit-security-lab.html)** &nbsp; · &nbsp; [Quick start](#quick-start) &nbsp; · &nbsp; [First steps](#first-steps) &nbsp; · &nbsp; [Development](#development) &nbsp; · &nbsp; [Report an issue](https://github.com/etensor/gambit-security-lab/issues)
 
 ![Trust boundaries lesson with a network diagram and topic navigation](docs/preview.png)
 
 ## Quick start
+
+Save [gambit-security-lab.html](https://github.com/etensor/gambit-security-lab/releases/latest/download/gambit-security-lab.html) and open the file in a desktop browser. No installation required. Export a JSON backup before moving or replacing it.
+
+### Run from source
 
 Use Node.js 24.15+ (24.x) or 26 and npm.
 
