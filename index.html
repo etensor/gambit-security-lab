@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Study defensive cybersecurity with guided lessons, worked examples and spaced practice."
+    />
+    <title>Gambit · Security Lab</title>
+    <link rel="icon" href="./gambit.svg" />
+  </head>
+  <body>
+    <header>
+      <div class="bar wrap">
+        <div class="brand">
+          <img src="./gambit.svg" width="36" height="36" alt="" />Gambit<span>Security Lab</span>
+        </div>
+        <nav id="modes" aria-label="Study modes"></nav>
+        <div class="tools"></div>
+      </div>
+    </header>
+    <div class="layout wrap">
+      <aside>
+        <section class="card library">
+          <div class="row">
+            <h2>Topics</h2>
+            <button id="create" title="Add topic" aria-label="Add topic"></button>
+          </div>
+          <label class="search"
+            ><input
+              id="search"
+              placeholder="Search topics"
+              type="search"
+              autocomplete="off"
+              aria-label="Search topics and lessons"
+            /><kbd>/</kbd></label
+          >
+          <div id="topics"></div>
+        </section>
+        <section class="card" id="progress"></section>
+      </aside>
+      <main>
+        <button id="browse"></button>
+        <div id="hero"></div>
+        <section id="page" class="card" tabindex="-1"></section>
+      </main>
+    </div>
+    <dialog aria-labelledby="dialog-title"></dialog>
+    <div role="status" id="toast" hidden></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

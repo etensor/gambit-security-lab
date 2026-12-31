@@ -1,0 +1,23 @@
+{
+  "name": "gambit-security-lab",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5174 --strictPort",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/source-serif-4": "^6.0.3",
+    "katex": "^0.19.6",
+    "lucide": "^1.98.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6"
+  }
+}
