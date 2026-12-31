@@ -1,38 +1,52 @@
-# Gambit Security Lab
+# <img src="./gambit.svg" width="38" height="38" align="absmiddle" alt=""> Gambit Security Lab
 
-Practice defensive cybersecurity through design decisions, worked scenarios and primary references. In the first lesson, change the evidence available to a document service to see when it grants read access.
+Would you let a signed-in user read a document just because the request came from a private address?
 
-The eight topics include 24 guided lessons and 48 exercises. Each lesson pairs an automatically checked question with a written exercise and a worked solution for self-assessment.
+Practice defensive security decisions in 24 lessons with worked scenarios, self-checks and primary references. Everything runs in your browser. No account or API key required.
 
-## Run locally
+[Quick start](#quick-start) &nbsp; · &nbsp; [First steps](#first-steps) &nbsp; · &nbsp; [Development](#development) &nbsp; · &nbsp; [Report an issue](https://github.com/etensor/gambit-security-lab/issues)
 
-Use Node.js 24.15+ on the 24.x line or Node.js 26 with npm.
+![Trust boundaries lesson with a network diagram and topic navigation](docs/preview.png)
+
+## Quick start
+
+Use Node.js 24.15+ (24.x) or 26 and npm.
 
 ```sh
+git clone https://github.com/etensor/gambit-security-lab.git
+cd gambit-security-lab
 npm ci
 npm run dev
 ```
 
-Open [localhost:5174](http://localhost:5174). Keep the same browser profile and port to return to your progress. Vite serves the app locally. Fonts and KaTeX are installed with npm.
+Open [localhost:5174](http://localhost:5174). To return later, run `npm run dev` in the same folder.
 
-## Study workflow
+## First steps
 
-1. Press `/` to search topics and lesson titles. Choose a topic, then open the lesson menu to jump ahead.
-2. Read the explanation, try the worked example before opening the solution and mark the lesson complete. Use **Notebook** for notes and bookmarks.
-3. In **Practice**, pick an answer or write a solution. Compare written work against the reasoning and mark it yourself. **Review** schedules difficult problems after one day and mastered ones after seven days.
-4. Use **Queue** to keep questions or reading for later. Use **+** in Topics to create a topic, then add your own reading, practice prompts and solutions. With only a title, you get a study outline to fill in. The app does not generate factual lessons for arbitrary subjects.
+Open **Network security** and choose **Try the interactive example**. Toggle the private address, then change the user’s read permission. Compare the decisions. Follow the NIST reference at the end of the lesson to read more about trust boundaries.
 
-Use `$x^2$` for inline math and `$$\int_0^1 x^2\,dx = \frac13$$` for a displayed equation. KaTeX renders supported LaTeX directly in the browser.
+- **Learn** — Press `/` to search by topic or lesson. Use the list under the active topic to jump between lessons.
+- **Practice** — Answer a multiple-choice question, then explain a decision in a second scenario. Compare your written answer with the worked solution and rate it yourself.
+- **Review** — Retry difficult exercises after one day and mastered ones after a week.
+- **Notebook** — Bookmark lessons and write notes. Use `$x^2$` inline or `$$\sum_{i=1}^n i$$` on its own line.
 
-## Backups and development
+**Queue** saves ideas for later. Use **+** next to Topics to create a study outline with your own reading, question and solution. A title alone creates a template.
 
-The settings gear exports a JSON backup with your custom topics, notes, attempts and queue. Import validates a backup for this lab and asks before replacing progress. Keep personal backups outside Git. There is no account or cloud sync.
+## Keeping your work
 
-```sh
-npm test
-npm run build
-```
+Open the **settings gear** to export or restore your work as JSON. Progress lives in browser storage. Local files and localhost use separate storage, and some browsers restrict saving for local files. Export before moving the file, updating the app, changing browsers or clearing site data. Treat backups as private.
 
-The tests exercise the curriculum, equation renderer, scheduling, backup validation and a study session in jsdom. The static build goes to `dist/`. Stop the dev server before using `npm run preview` on the same port.
+## Development
 
-The lessons live in `curriculum.js`. Keep topic IDs and lesson and question order stable when editing to preserve saved progress. `model.js` defines storage and review logic, and `experiment.js` contains the first interactive example.
+[curriculum.js](curriculum.js) contains the course. [model.js](model.js) handles progress, scheduling and backup validation. Keep topic IDs and lesson order stable when editing the course so existing notes stay attached. [experiment.js](experiment.js) implements the interactive example.
+
+| Command | Result |
+| --- | --- |
+| `npm test` | Check curriculum, equations, scheduling, backup validation and a study session |
+| `npm run build` | Generate the static app in `dist/` |
+| `npm run offline` | Bundle a standalone `dist/offline/index.html` |
+| `npm run screenshot` | Regenerate the preview in a clean Chromium profile. Set `CHROMIUM` to override the executable |
+
+---
+
+**More from Gambit** &nbsp; [Math Lab](https://github.com/etensor/gambit-math-lab) &nbsp; · &nbsp; [Engineer 2027](https://github.com/etensor/gambit-engineer-2027)

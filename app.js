@@ -134,9 +134,15 @@ function renderTopics() {
       const match = topic.title.toLowerCase().includes(query)
       const filtered = topic.lessons
         .map((l, i) =>
-          !query || !l.title.toLowerCase().includes(query)
+          (query ? !l.title.toLowerCase().includes(query) : !active)
             ? ''
-            : button('lesson:' + topic.id + '-' + i, e(l.title), null, 'subtopic'),
+            : button(
+                'lesson:' + topic.id + '-' + i,
+                e(l.title),
+                state.records[topic.id + '-' + i]?.done ? CircleCheck : null,
+                'subtopic',
+                `aria-current="${active && i === item.i}"`,
+              ),
         )
         .join('')
       if (!match && !filtered) return ''
@@ -203,6 +209,7 @@ function learn() {
     <h2>${e(l.title)}</h2>
     ${tool('bookmark', record.bookmark ? 'Remove bookmark' : 'Bookmark lesson', Bookmark, '', `aria-pressed="${record.bookmark}"`)}</div>
     <div class="intro prose">${rich(l.intro)}</div>
+    ${experiment(item.id) ? button('experiment', 'Try the interactive example', Target, 'soft') : ''}
     ${topic.custom ? `<div class="group">${button('edit', 'Edit lesson', Pencil, 'border')}${button('new', 'Add lesson', Plus, 'border')}${tool('delete', 'Delete topic', Trash2)}</div>` : ''}
     ${l.sections.map((s) => `<h3>${e(s.title)}</h3><div class="prose">${rich(s.body)}</div>`).join('')}
     ${experiment(item.id)}
@@ -498,6 +505,10 @@ document.addEventListener('click', (event) => {
   const task = questions.find((it) => it.id === item.id && it.j === exercise)
   const answer = state.answers[task.qid]
   switch (action) {
+    case 'experiment':
+      $('.experiment input')?.focus({ preventScroll: true })
+      $('.experiment')?.scrollIntoView({ block: 'center' })
+      return
     case 'mode':
       return navigate(index)
     case 'topic':
@@ -608,7 +619,9 @@ $('#create').innerHTML = icon(Plus, 20)
 $('#create').dataset.action = 'add'
 $('.search').insertAdjacentHTML('afterbegin', icon(Search, 18))
 $('#browse').innerHTML = icon(PanelLeft) + ' Browse topics'
-$('#browse').onclick = () => document.body.classList.toggle('browsing')
+$('#browse').onclick = () => {
+  if (document.body.classList.toggle('browsing')) $('#search').focus()
+}
 document.addEventListener('keydown', (event) => {
   if (dialog.open) return
   if (event.key === 'Escape') document.body.classList.remove('browsing')
@@ -623,6 +636,13 @@ document.addEventListener('keydown', (event) => {
     document.body.classList.add('browsing')
     $('#search').focus()
   }
-  if (event.key === 'Enter' && event.target === $('#search')) $('#topics button')?.click()
+  if (event.key === 'Enter' && event.target === $('#search')) {
+    const query = event.target.value.trim().toLowerCase()
+    const exact = [...document.querySelectorAll('#topics button')].find(
+      (b) => b.textContent.trim().toLowerCase() === query,
+    )
+    const target = exact ?? $('#topics .subtopic') ?? $('#topics button')
+    target?.click()
+  }
 })
 render()
